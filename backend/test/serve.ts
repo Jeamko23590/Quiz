@@ -4,7 +4,7 @@ import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { hash } from "bcryptjs";
-import { createApp } from "../src/app.js";
+import { createApp } from "../src/application.js";
 import { users } from "../src/schema.js";
 const client = new PGlite();
 const db = drizzle(client);

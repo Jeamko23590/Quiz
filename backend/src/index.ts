@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import { resolve } from "node:path";
-import { createApp } from "./app.js";
+import { createApp } from "./application.js";
 import { db, pool } from "./db.js";
 const app = createApp(db);
 if (process.env.NODE_ENV === "production") {
