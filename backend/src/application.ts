@@ -2,9 +2,10 @@ import express, {
   type Request,
   type Response,
   type NextFunction,
+  type RequestHandler,
 } from "express";
 import cookieParser from "cookie-parser";
-import * as helmet from "helmet";
+import { createRequire } from "node:module";
 import { rateLimit } from "express-rate-limit";
 import { hash, compare } from "bcryptjs";
 import { randomBytes, createHash, randomUUID } from "node:crypto";
@@ -21,6 +22,9 @@ import {
   userIps,
   ipBlocklist,
 } from "./schema.js";
+
+const helmetMiddleware = createRequire(import.meta.url)("helmet") as
+  () => RequestHandler;
 
 type User = {
   id: string;
@@ -63,7 +67,11 @@ export function createApp(
 ) {
   const app = express();
   const attemptsService = attemptService(db);
-  app.use(helmet.default(), express.json({ limit: "256kb" }), cookieParser());
+  app.use(
+    helmetMiddleware(),
+    express.json({ limit: "256kb" }),
+    cookieParser(),
+  );
   app.use("/api", (req, _res, next) => {
     const requestOrigin = req.get("origin");
     const localDevOrigin =
