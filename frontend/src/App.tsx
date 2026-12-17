@@ -1782,7 +1782,7 @@ function TakeQuiz({
   const question = quiz?.questions?.[0];
   const last = !!quiz && quiz.questionIndex === quiz.questionCount! - 1;
   const protectedQuiz = Boolean(quiz && !quiz.submission);
-  const protectionNotice = useQuizProtection(protectedQuiz);
+  const protectionNotice = useQuizProtection(protectedQuiz, () => void advance(true));
   function applyState(next: Quiz) {
     if ((next.questionIndex ?? 0) < currentIndex.current) return;
     currentIndex.current = next.questionIndex ?? 0;
@@ -1880,8 +1880,8 @@ function TakeQuiz({
       }
     });
   }
-  async function advance() {
-    if (!question || saving || busy || expired) return;
+  async function advance(skipUnanswered = false) {
+    if (!question || busy || expired) return;
     setBusy(true);
     setError("");
     setConfirm(false);
@@ -1889,7 +1889,7 @@ function TakeQuiz({
       applyState(
         await api<Quiz>(
           "/student/quizzes/" + id + "/advance",
-          post({ questionId: question.id }),
+          post({ questionId: question.id, answer, skipUnanswered }),
         ),
       );
     } catch (e) {
@@ -2049,7 +2049,7 @@ function TakeQuiz({
                       : "Your answer locks when you continue."}
                   </p>
                   <Button
-                    disabled={busy || expired || saving || answer === undefined}
+                    disabled={busy || expired || answer === undefined}
                   >
                     {last ? "Submit quiz" : "Next question"}
                     <ArrowRight size={17} />
@@ -2079,7 +2079,7 @@ function TakeQuiz({
               Keep reviewing
             </Button>
             <Button
-              disabled={busy || saving || expired}
+              disabled={busy || expired}
               onClick={() => void advance()}
             >
               Yes, submit

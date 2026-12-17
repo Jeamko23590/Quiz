@@ -14,7 +14,7 @@ export function attemptService(db: NodePgDatabase) {
     studentId: string,
     quizId: string,
     mode: "read" | "save" | "advance" | "expire",
-    input?: { questionId: string; answer?: number },
+    input?: { questionId: string; answer?: number; skipUnanswered?: boolean },
   ) {
     return db.transaction(async (tx) => {
       let [attempt] = await tx
@@ -98,9 +98,25 @@ export function attemptService(db: NodePgDatabase) {
             },
           });
         } else {
-          if (attempt.draftAnswers[question.id] === undefined)
+          const hasAnswer = input.answer !== undefined;
+          if (
+            hasAnswer &&
+            (!Number.isInteger(input.answer) ||
+              input.answer! < 0 ||
+              input.answer! >= question.options.length)
+          )
+            throw new HttpError(400, "Choose a valid answer before continuing.");
+          if (!hasAnswer && !input.skipUnanswered)
             throw new HttpError(400, "Choose an answer before continuing.");
           await update({
+            ...(hasAnswer
+              ? {
+                  draftAnswers: {
+                    ...attempt.draftAnswers,
+                    [question.id]: input.answer!,
+                  },
+                }
+              : {}),
             questionIndex: attempt.questionIndex + 1,
             questionStartedAt: null,
             expiresAt: null,

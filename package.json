@@ -1,1 +1,24 @@
-{"name":"quizroom","private":true,"workspaces":["frontend","backend"],"scripts":{"dev":"concurrently -n api,web -c green,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"","build":"npm run build -w frontend && npm run build -w backend","test":"npm run test -w backend","db:generate":"npm run db:generate -w backend","db:migrate":"npm run db:migrate -w backend","admin:create":"npm run admin:create -w backend","start":"npm run start -w backend"},"devDependencies":{"concurrently":"^9.2.1"}}
+{
+  "name": "quizroom",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "test": "npm run test -w backend",
+    "test:e2e": "playwright test",
+    "format": "prettier --write frontend/src backend/src backend/test frontend/*.json frontend/vite.config.ts backend/*.json backend/drizzle.config.ts package.json playwright.config.ts e2e README.md",
+    "db:generate": "npm run db:generate -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "admin:create": "npm run admin:create -w backend",
+    "start": "npm run start -w backend"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.3"
+  }
+}

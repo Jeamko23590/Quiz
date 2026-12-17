@@ -681,7 +681,11 @@ export function createApp(
   });
   app.put("/api/student/quizzes/:id/answers", async (req, res) => {
     const input = z
-      .object({ questionId: z.uuid(), answer: z.number().int().min(0) })
+      .object({
+        questionId: z.uuid(),
+        answer: z.number().int().min(0).optional(),
+        skipUnanswered: z.boolean().optional(),
+      })
       .parse(req.body);
     res.json(
       studentView(
@@ -695,7 +699,9 @@ export function createApp(
     );
   });
   app.post("/api/student/quizzes/:id/advance", async (req, res) => {
-    const input = z.object({ questionId: z.uuid() }).parse(req.body);
+    const input = z
+      .object({ questionId: z.uuid(), answer: z.number().int().min(0) })
+      .parse(req.body);
     res.json(
       studentView(
         await attemptsService.run(
