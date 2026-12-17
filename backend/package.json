@@ -1,1 +1,38 @@
-{"name":"quizroom-api","private":true,"type":"module","scripts":{"dev":"tsx watch src/index.ts","build":"tsc","start":"node dist/index.js","test":"vitest run","db:generate":"drizzle-kit generate","db:migrate":"drizzle-kit migrate","admin:create":"tsx src/create-admin.ts"},"dependencies":{"bcryptjs":"^3.0.2","cookie-parser":"^1.4.7","dotenv":"^17.2.3","drizzle-orm":"^0.45.1","express":"^5.2.1","express-rate-limit":"^8.2.1","helmet":"^8.1.0","pg":"^8.16.3","zod":"^4.1.13"},"devDependencies":{"@electric-sql/pglite":"^0.3.14","@types/cookie-parser":"^1.4.10","@types/express":"^5.0.6","@types/node":"^24.10.1","@types/pg":"^8.15.6","@types/supertest":"^6.0.3","drizzle-kit":"^0.31.8","supertest":"^7.1.4","tsx":"^4.21.0","typescript":"^5.9.3","vitest":"^3.2.4"}}
+{
+  "name": "quizroom-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "admin:create": "tsx src/create-admin.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "@types/supertest": "^6.0.3",
+    "drizzle-kit": "^0.31.8",
+    "supertest": "^7.1.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
