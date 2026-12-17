@@ -700,7 +700,11 @@ export function createApp(
   });
   app.post("/api/student/quizzes/:id/advance", async (req, res) => {
     const input = z
-      .object({ questionId: z.uuid(), answer: z.number().int().min(0) })
+      .object({
+        questionId: z.uuid(),
+        answer: z.number().int().min(0).optional(),
+        skipUnanswered: z.boolean().optional(),
+      })
       .parse(req.body);
     res.json(
       studentView(
