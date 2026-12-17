@@ -5,7 +5,7 @@ import express, {
   type RequestHandler,
 } from "express";
 import cookieParser from "cookie-parser";
-import { createRequire } from "node:module";
+import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { hash, compare } from "bcryptjs";
 import { randomBytes, createHash, randomUUID } from "node:crypto";
@@ -23,8 +23,7 @@ import {
   ipBlocklist,
 } from "./schema.js";
 
-const helmetMiddleware = createRequire(import.meta.url)("helmet") as
-  () => RequestHandler;
+const helmetMiddleware = helmet as unknown as () => RequestHandler;
 
 type User = {
   id: string;
