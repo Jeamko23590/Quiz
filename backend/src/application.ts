@@ -4,7 +4,7 @@ import express, {
   type NextFunction,
 } from "express";
 import cookieParser from "cookie-parser";
-import helmet from "helmet";
+import * as helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
 import { hash, compare } from "bcryptjs";
 import { randomBytes, createHash, randomUUID } from "node:crypto";
@@ -63,7 +63,7 @@ export function createApp(
 ) {
   const app = express();
   const attemptsService = attemptService(db);
-  app.use(helmet(), express.json({ limit: "256kb" }), cookieParser());
+  app.use(helmet.default(), express.json({ limit: "256kb" }), cookieParser());
   app.use("/api", (req, _res, next) => {
     const requestOrigin = req.get("origin");
     const localDevOrigin =
